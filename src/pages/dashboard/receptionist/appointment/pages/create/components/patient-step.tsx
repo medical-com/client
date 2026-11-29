@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Check, Search, UserRound, UserRoundPlus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -38,8 +39,15 @@ export const PatientStep = ({
   onSearch,
   onSelect,
   onNewPatientChange,
-}: PatientStepProps) => (
-  <BookingSection number={4} title="Select or create a patient">
+}: PatientStepProps) => {
+  const [hasSearched, setHasSearched] = useState(false);
+  const handleSearch = () => {
+    setHasSearched(true);
+    onSearch();
+  };
+
+  return (
+    <BookingSection number={4} title="Select or create a patient">
     <div className="mb-5 flex gap-2 border-b border-primary/10 pb-3">
       {[
         ["existing", "Existing patient", UserRound],
@@ -65,9 +73,10 @@ export const PatientStep = ({
         <div className="grid gap-2 sm:grid-cols-[180px_minmax(0,1fr)_auto]">
           <select
             value={searchField}
-            onChange={(event) =>
+            onChange={(event) => {
+              setHasSearched(false);
               onSearchFieldChange(event.target.value as PatientSearchField)
-            }
+            }}
             className="h-10 rounded-[5px] border border-primary/15 bg-background px-3 text-sm outline-none focus:border-accent"
             aria-label="Patient search field"
           >
@@ -80,14 +89,20 @@ export const PatientStep = ({
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-primary/40" />
             <Input
               value={search}
-              onChange={(event) => onSearchChange(event.target.value)}
+              onChange={(event) => {
+                setHasSearched(false);
+                onSearchChange(event.target.value);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") handleSearch();
+              }}
               placeholder={`Search by ${searchField === "phone" ? "phone number" : searchField}`}
               className="h-10 rounded-[5px] border-primary/15 pl-9"
             />
           </div>
           <button
             type="button"
-            onClick={onSearch}
+            onClick={handleSearch}
             disabled={!search.trim() || loading}
             className="h-10 rounded-[5px] bg-primary px-4 text-sm font-bold text-background transition-colors hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -123,7 +138,7 @@ export const PatientStep = ({
               )}
             </button>
           ))}
-          {!loading && search.trim() && patients.length === 0 && (
+          {!loading && hasSearched && search.trim() && patients.length === 0 && (
             <p className="p-4 text-sm text-primary/50">
               No matching patients found.
             </p>
@@ -246,5 +261,6 @@ export const PatientStep = ({
         </div>
       </div>
     )}
-  </BookingSection>
-);
+    </BookingSection>
+  );
+};
