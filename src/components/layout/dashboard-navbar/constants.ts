@@ -6,6 +6,7 @@ import {
   BriefcaseMedical,
   CalendarCheck,
   ClipboardList,
+  ShieldCheck,
 } from "lucide-react";
 
 export const ADMIN_NAVIGATION = [
@@ -28,6 +29,11 @@ export const ADMIN_NAVIGATION = [
     label: "Services",
     href: "/dashboard/admin/services",
     icon: BriefcaseMedical,
+  },
+  {
+    label: "Audit Logs",
+    href: "/dashboard/admin/audit-logs",
+    icon: ShieldCheck,
   },
 ];
 

@@ -55,6 +55,7 @@ export function useAuth() {
 
     onSuccess: () => {
       queryClient.setQueryData(["me"], null);
+      queryClient.removeQueries({ queryKey: ["dashboard"] });
     },
   });
 
