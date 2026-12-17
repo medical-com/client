@@ -1,4 +1,4 @@
-import { Users } from "lucide-react";
+import { ShieldCheck, Users } from "lucide-react";
 import { QuickAction } from "@/components/dashboard/quick-action";
 import { useMe } from "../../auth/hooks";
 
@@ -32,6 +32,12 @@ const AdminDashboard = () => {
                 title="Find patient"
                 description="Search patient records"
                 to="/dashboard/admin/patients"
+              />
+              <QuickAction
+                icon={<ShieldCheck className="size-5" />}
+                title="Audit Logs"
+                description="Monitor system activity and security events"
+                to="/dashboard/admin/audit-logs"
               />
             </div>
           </div>
