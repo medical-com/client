@@ -30,6 +30,7 @@ import DashboardDoctors from "@/pages/dashboard/admin/doctor/pages/list";
 import DashboardAddDoctor from "@/pages/dashboard/admin/doctor/pages/add";
 import DashboardServices from "@/pages/dashboard/admin/service/pages/list";
 import DashboardService from "@/pages/dashboard/admin/service/pages/detail";
+import DashboardAuditLogs from "@/pages/dashboard/admin/audit-log/pages/list";
 
 // Dashboard receptionist pages
 import ReceptionistDashboard from "@/pages/dashboard/receptionist";
@@ -150,6 +151,10 @@ const AppRoutes = () => {
         {
           path: "service/:id",
           element: <DashboardService />,
+        },
+        {
+          path: "audit-logs",
+          element: <DashboardAuditLogs />,
         },
       ],
     },
